@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<title>青安貸款 3.0 試算 ｜ 宏諭</title>
+<style>
+:root{
+  --orange:#F26B21;
+  --orange-deep:#D4520B;
+  --orange-soft:#FFF1E8;
+  --orange-line:#FFD9C2;
+  --ink:#241A14;
+  --ink-2:#5C4A3F;
+  --ink-3:#98877B;
+  --paper:#FFFFFF;
+  --shell:#FDF8F4;
+  --line:#EFE4DA;
+  --ok:#2E7D5B;
+  --ok-soft:#E8F4EE;
+  --shadow:0 2px 14px rgba(90,50,20,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--shell);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:15px;line-height:1.6;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 24px}
+h1,h2,h3{margin:0}
+.page{display:none}
+.page.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header bar */
+.topbar{
+  position:sticky;top:0;z-index:20;background:rgba(253,248,244,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  padding:12px 16px;display:flex;align-items:baseline;justify-content:space-between;
+}
+.topbar h2{font-size:17px;font-weight:800;letter-spacing:.02em}
+.topbar span{font-size:12px;color:var(--ink-3)}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,var(--orange) 0%,var(--orange-deep) 100%);
+  color:#fff;border-radius:20px;padding:22px 20px 20px;box-shadow:var(--shadow);
+}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px;
+}
+.hero h1{font-size:31px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.hero p{margin:10px 0 0;font-size:14px;opacity:.94}
+.hero .period{margin-top:16px;font-size:13px;opacity:.9;display:flex;gap:10px}
+.hero .period b{font-weight:600;opacity:.75}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--paper);border-radius:14px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat .n{font-size:23px;font-weight:900;color:var(--orange-deep);letter-spacing:-.02em}
+.stat .n small{font-size:13px;font-weight:800}
+.stat .l{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+.sechead{display:flex;align-items:baseline;justify-content:space-between;margin:24px 2px 10px}
+.sechead h3{font-size:17px;font-weight:800}
+.sechead span{font-size:12px;color:var(--ink-3)}
+
+/* accordion */
+.acc{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.acc>button{
+  width:100%;background:none;border:0;padding:16px;display:flex;align-items:center;gap:12px;
+  font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;
+}
+.acc .ico{
+  width:36px;height:36px;border-radius:11px;background:var(--orange-soft);color:var(--orange-deep);
+  display:grid;place-items:center;font-size:15px;flex:none;font-weight:900;
+}
+.acc .chev{margin-left:auto;color:var(--ink-3);font-size:11px;transition:transform .2s}
+.acc.open .chev{transform:rotate(180deg)}
+.acc .body{display:none;padding:0 16px 16px 64px}
+.acc.open .body{display:block}
+.acc .body li{font-size:14px;color:var(--ink-2);margin-bottom:7px}
+.acc .body ul{margin:0;padding-left:18px}
+
+.cta{
+  display:block;width:100%;margin-top:18px;padding:16px;border:0;border-radius:15px;
+  background:linear-gradient(150deg,var(--orange),var(--orange-deep));color:#fff;
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(242,107,33,.3);
+}
+.cta:active{transform:scale(.985)}
+
+/* form */
+.field{margin-top:18px}
+.field>label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.opt{
+  display:flex;align-items:center;gap:12px;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 15px;margin-bottom:8px;cursor:pointer;transition:.15s;
+}
+.opt:has(input:checked){border-color:var(--orange);background:var(--orange-soft)}
+.opt input{accent-color:var(--orange);width:19px;height:19px;flex:none;margin:0}
+.opt .t{font-weight:700;font-size:15px}
+.opt .s{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.opt:has(input:checked) .s{color:var(--orange-deep)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num{
+  display:flex;align-items:center;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:13px;padding:11px 13px;gap:8px;
+}
+.num input{
+  border:0;background:none;font:inherit;font-size:19px;font-weight:800;width:100%;
+  min-width:0;color:var(--ink);outline:none;-moz-appearance:textfield;
+}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.num .u{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.num .stp{display:flex;flex-direction:column;gap:2px;flex:none}
+.num .stp button{
+  border:1px solid var(--line);background:var(--shell);border-radius:6px;width:26px;height:17px;
+  font-size:9px;color:var(--ink-2);cursor:pointer;padding:0;line-height:1;
+}
+.seg{display:flex;background:var(--shell);border:1.5px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.seg button{
+  flex:1;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink-3);
+  padding:9px 0;border-radius:10px;cursor:pointer;transition:.15s;
+}
+.seg button.on{background:var(--paper);color:var(--orange-deep);box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.hint{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-top:7px}
+.hint button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--orange-deep);cursor:pointer;padding:0}
+input[type=range]{width:100%;accent-color:var(--orange);margin:6px 0 0}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);padding:0 2px}
+
+/* verdict */
+.verdict{border-radius:14px;padding:13px;text-align:center;font-weight:800;font-size:15px;margin:22px 0 14px}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.no{background:#FDECEC;color:#B3261E}
+.chk{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.chk .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex:none;font-weight:900}
+.chk.y .dot{background:var(--ok)}
+.chk.n .dot{background:#B3261E}
+.chk .t{font-weight:700;font-size:14.5px}
+.chk .s{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+
+.result{background:var(--orange-soft);border:1px solid var(--orange-line);border-radius:18px;padding:22px 16px;text-align:center}
+.result .big{font-size:40px;font-weight:900;color:var(--orange-deep);letter-spacing:-.03em;line-height:1.1}
+.result .cap{font-size:13px;color:var(--ink-2);margin-top:6px}
+.result .save{font-size:13.5px;color:var(--ink);margin-top:8px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two div{background:var(--paper);border-radius:14px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.two .k{font-size:12px;color:var(--ink-3)}
+.two .v{font-size:19px;font-weight:900;margin-top:3px}
+
+/* chart */
+.chart{background:var(--paper);border-radius:16px;padding:18px 14px 12px;margin-top:16px;box-shadow:var(--shadow)}
+.chart h3{font-size:15px;font-weight:800;margin-bottom:16px}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:150px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.bar .v{font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+.bar .fill{border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--orange),var(--orange-deep))}
+.bar.last .fill{background:linear-gradient(180deg,#C9BDB4,#9E8F84)}
+.bar .x{font-size:11.5px;color:var(--ink-3);margin-top:7px}
+
+/* tables */
+.card{background:var(--paper);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12.5px;color:var(--ink-3);font-weight:600;text-align:left;padding:0 0 9px;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right}
+td{padding:12px 0;font-size:14.5px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0;padding-bottom:0}
+td:last-child{font-weight:800}
+.note{background:var(--orange-soft);border:1px solid var(--orange-line);border-radius:14px;padding:15px;font-size:13px;color:var(--ink-2);line-height:1.75}
+
+/* contact */
+.me{background:var(--paper);border-radius:18px;padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+.me .av{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(150deg,var(--orange),var(--orange-deep));display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.me .nm{font-size:23px;font-weight:900}
+.me .ro{font-size:13.5px;color:var(--ink-3);margin-top:5px;line-height:1.7}
+.links{margin-top:18px;display:grid;gap:10px}
+.links a{
+  display:flex;align-items:center;gap:13px;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:15px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;
+}
+.links a .ico{width:38px;height:38px;border-radius:11px;background:var(--orange-soft);color:var(--orange-deep);display:grid;place-items:center;font-size:17px;flex:none}
+.links a .s{font-size:12.5px;color:var(--ink-3);font-weight:500;margin-top:1px}
+.links a .go{margin-left:auto;color:var(--ink-3);font-size:15px}
+
+.disc{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:22px;line-height:1.8}
+
+/* tabbar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+}
+.tabbar button{
+  border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--ink-3);font-size:11px;font-weight:700;cursor:pointer;padding:4px 0;
+}
+.tabbar button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--orange-deep)}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- ===== 首頁 ===== -->
+<section class="page on" id="p-home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">115.8.1 正式上路</span>
+      <h1>青安貸款 3.0</h1>
+      <p>青年安心成家購屋優惠貸款，加碼挺自住、加碼助婚育。<br>四大方向精進，陪你安心成家。</p>
+      <div class="period"><b>申辦期間</b><span>115/08/01 — 118/07/31</span></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">6<small> 年</small></div><div class="l">最長補貼期間</div></div>
+      <div class="stat"><div class="n">1.775<small>%</small></div><div class="l">起始補貼利率</div></div>
+      <div class="stat"><div class="n">1500<small>萬</small></div><div class="l">育兒家庭上限</div></div>
+    </div>
+
+    <div class="sechead"><h3>四大精進方向</h3><span>點一下看細節</span></div>
+
+    <div class="acc open">
+      <button onclick="this.parentNode.classList.toggle('open')">
+        <span class="ico">◎</span>精準對象<span class="chev">▼</span>
+      </button>
+      <div class="body"><ul>
+        <li>申貸時未滿 50 歲，且「年齡＋貸款年限」合計不超過 80</li>
+        <li>借款人本人年所得總額不超過 200 萬元</li>
+        <li>房屋總價／鑑價不超過地區上限（台北市 3500 萬／新北・新竹 2500 萬／其他 2000 萬）</li>
+      </ul></div>
+    </div>
+
+    <div class="acc">
+      <button onclick="this.parentNode.classList.toggle('open')">
+        <span class="ico">♥</span>快樂婚育<span class="chev">▼</span>
+      </button>
+      <div class="body"><ul>
+        <li>新婚 2 年內家庭，貸款額度上限提高至 1,200 萬元</li>
+        <li>育有未成年子女家庭，貸款額度上限提高至 1,500 萬元</li>
+        <li>一般家庭維持 1,000 萬元額度</li>
+      </ul></div>
+    </div>
+
+    <div class="acc">
+      <button onclick="this.parentNode.classList.toggle('open')">
+        <span class="ico">%</span>減輕負擔<span class="chev">▼</span>
+      </button>
+      <div class="body"><ul>
+        <li>撥貸起 3 年內補貼後利率 1.775%，為期間最低</li>
+        <li>補貼期滿後分 3 年逐年遞增，第 4 年起回復原利率 2.275%</li>
+        <li>最長補貼期間合計 6 年，可搭配最多 5 年寬限期</li>
+      </ul></div>
+    </div>
+
+    <div class="acc">
+      <button onclick="this.parentNode.classList.toggle('open')">
+        <span class="ico">✓</span>完善機制<span class="chev">▼</span>
+      </button>
+      <div class="body"><ul>
+        <li>限貸一次，新貸戶須徵提自住切結</li>
+        <li>持續運用跨部會資料勾稽查核不符自住案件</li>
+        <li>違規將追回溢領補貼利息並調整貸款條件</li>
+      </ul></div>
+    </div>
+
+    <button class="cta" onclick="go('calc')">開始試算我的方案</button>
+    <p class="disc">本頁資訊整理自公開政策說明，實際條件以承貸銀行與主管機關公告為準。</p>
+  </div>
+</section>
+
+<!-- ===== 試算 ===== -->
+<section class="page" id="p-calc">
+  <div class="topbar"><h2>資格 &amp; 貸款試算</h2><span>即時計算</span></div>
+  <div class="wrap">
+
+    <div class="field">
+      <label>房屋所在地區</label>
+      <label class="opt"><input type="radio" name="area" value="3500" checked onchange="calc()">
+        <span><span class="t">台北</span><div class="s">總價上限 3,500 萬</div></span></label>
+      <label class="opt"><input type="radio" name="area" value="2500" onchange="calc()">
+        <span><span class="t">新北・新竹縣市</span><div class="s">總價上限 2,500 萬</div></span></label>
+      <label class="opt"><input type="radio" name="area" value="2000" onchange="calc()">
+        <span><span class="t">其他縣市（含雲林）</span><div class="s">總價上限 2,000 萬</div></span></label>
+    </div>
+
+    <div class="field">
+      <label>婚育狀況</label>
+      <label class="opt"><input type="radio" name="fam" value="1000" checked onchange="calc()">
+        <span><span class="t">一般</span><div class="s">額度上限 1,000 萬</div></span></label>
+      <label class="opt"><input type="radio" name="fam" value="1200" onchange="calc()">
+        <span><span class="t">新婚 2 年內</span><div class="s">額度上限 1,200 萬</div></span></label>
+      <label class="opt"><input type="radio" name="fam" value="1500" onchange="calc()">
+        <span><span class="t">育有未成年子女</span><div class="s">額度上限 1,500 萬</div></span></label>
+    </div>
+
+    <div class="row2">
+      <div class="field" style="margin-top:18px">
+        <label>申貸年齡</label>
+        <div class="num">
+          <input type="number" id="age" value="32" oninput="calc()">
+          <span class="u">歲</span>
+          <span class="stp"><button onclick="bump('age',1)">▲</button><button onclick="bump('age',-1)">▼</button></span>
+        </div>
+      </div>
+      <div class="field" style="margin-top:18px">
+        <label>貸款年限</label>
+        <div class="seg" id="segY">
+          <button onclick="setY(20,this)">20年</button>
+          <button class="on" onclick="setY(30,this)">30年</button>
+          <button onclick="setY(40,this)">40年</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>借款人本人年所得</label>
+      <div class="num">
+        <input type="number" id="inc" value="80" oninput="calc()">
+        <span class="u">萬元 / 年</span>
+        <span class="stp"><button onclick="bump('inc',10)">▲</button><button onclick="bump('inc',-10)">▼</button></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>房屋總價（或鑑價）</label>
+      <div class="num">
+        <input type="number" id="price" value="1200" oninput="calc()">
+        <span class="u">萬元</span>
+        <span class="stp"><button onclick="bump('price',50)">▲</button><button onclick="bump('price',-50)">▼</button></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>貸款金額</label>
+      <div class="num">
+        <input type="number" id="loan" value="960" oninput="calc()">
+        <span class="u">萬元</span>
+        <span class="stp"><button onclick="bump('loan',10)">▲</button><button onclick="bump('loan',-10)">▼</button></span>
+      </div>
+      <div class="hint"><span id="capTxt">上限：1,000 萬</span><button onclick="fillCap()">帶入上限</button></div>
+    </div>
+
+    <div class="field">
+      <label>寬限期（只繳息不還本）</label>
+      <input type="range" id="grace" min="0" max="5" step="1" value="0" oninput="calc()">
+      <div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5 年</span></div>
+      <div class="hint"><span id="graceTxt">已選擇 0 年寬限期，期間僅繳利息</span></div>
+    </div>
+
+    <div class="verdict ok" id="verdict">符合申貸資格</div>
+    <div id="checks"></div>
+
+    <div class="sechead"><h3>試算結果</h3><span>等額本息・僅供參考</span></div>
+    <div class="result">
+      <div class="big" id="rPay">$0</div>
+      <div class="cap" id="rCap">前 3 年每月應繳（補貼後 1.775%）</div>
+      <div class="save" id="rSave"></div>
+    </div>
+    <div class="two">
+      <div><div class="k">第 7 年起月付金</div><div class="v" id="rLate">$0</div></div>
+      <div><div class="k">若無補貼原始月付金</div><div class="v" id="rNone">$0</div></div>
+    </div>
+
+    <div class="chart">
+      <h3>7 年利率時間軸</h3>
+      <div class="bars">
+        <div class="bar"><div class="v">1.775%</div><div class="fill" style="height:56%"></div><div class="x">1–3年</div></div>
+        <div class="bar"><div class="v">1.900%</div><div class="fill" style="height:66%"></div><div class="x">4年</div></div>
+        <div class="bar"><div class="v">2.025%</div><div class="fill" style="height:78%"></div><div class="x">5年</div></div>
+        <div class="bar"><div class="v">2.150%</div><div class="fill" style="height:89%"></div><div class="x">6年</div></div>
+        <div class="bar last"><div class="v">2.275%</div><div class="fill" style="height:100%"></div><div class="x">7年起</div></div>
+      </div>
+    </div>
+    <p class="disc">試算採等額本息法，未計入開辦費、帳管費與火險等費用，僅供參考。</p>
+  </div>
+</section>
+
+<!-- ===== 資格 ===== -->
+<section class="page" id="p-rule">
+  <div class="topbar"><h2>資格規定總覽</h2><span>財政部 115.7.16 公告</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>申貸資格上限</h3>
+      <table>
+        <tr><th>項目</th><th>規定</th></tr>
+        <tr><td>申貸年齡</td><td>未滿 50 歲</td></tr>
+        <tr><td>年齡＋年限</td><td>合計 ≤ 80</td></tr>
+        <tr><td>本人年所得</td><td>≤ 200 萬元</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>房屋總價上限</h3>
+      <table>
+        <tr><th>地區</th><th>上限</th></tr>
+        <tr><td>台北市</td><td>3,500 萬元</td></tr>
+        <tr><td>新北市・新竹縣市</td><td>2,500 萬元</td></tr>
+        <tr><td>其他縣市（含雲林）</td><td>2,000 萬元</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>貸款額度上限</h3>
+      <table>
+        <tr><th>對象</th><th>額度</th></tr>
+        <tr><td>一般家庭</td><td>1,000 萬元</td></tr>
+        <tr><td>新婚家庭（2年內）</td><td>1,200 萬元</td></tr>
+        <tr><td>育有未成年子女</td><td>1,500 萬元</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>利息補貼時間軸（一段式機動利率）</h3>
+      <table>
+        <tr><th>期間</th><th>補貼後利率</th></tr>
+        <tr><td>撥貸起 3 年內</td><td>1.775%</td></tr>
+        <tr><td>期滿後第 1 年</td><td>1.900%</td></tr>
+        <tr><td>期滿後第 2 年</td><td>2.025%</td></tr>
+        <tr><td>期滿後第 3 年</td><td>2.150%</td></tr>
+        <tr><td>期滿後第 4 年起</td><td>2.275%（回復原利率）</td></tr>
+      </table>
+    </div>
+    <div class="note">
+      限貸一次，新貸戶須徵提自住切結；持續運用跨部會資料勾稽查核不符自住案件，違規將追回溢領補貼利息並調整貸款條件。<br><br>
+      115.7.31 前申辦 2.0 尚未撥貸者，若符合婚育資格，可提供證明文件撤案改辦 3.0，經選擇後不得再變更。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 聯絡 ===== -->
+<section class="page" id="p-me">
+  <div class="topbar"><h2>聯絡我</h2><span>算完想聊聊就找我</span></div>
+  <div class="wrap">
+    <div class="me">
+      <div class="av">寀</div>
+      <div class="nm">寀菻 House tour</div>
+      <div class="ro">看屋從菻到有（吳寀菻）<br>中信房屋 新店華城加盟店／不動產經紀營業員</div>
+    </div>
+    <div class="links">
+      <a href="tel:0938585505">
+        <span class="ico">☎</span>
+        <span>直撥電話<div class="s">0938-585-505</div></span>
+        <span class="go">›</span>
+      </a>
+      <a href="https://reurl.cc/Zl6a2a" target="_blank" rel="noopener">
+        <span class="ico">◉</span>
+        <span>加入 LINE 社群<div class="s">房市情報、即時解答</div></span>
+        <span class="go">›</span>
+      </a>
+    </div>
+    <p class="disc">
+      試算結果僅供參考，實際核貸額度、利率與條件依承貸銀行審核為準。<br>
+      房子的事，先問問你的好朋友小宏。
+    </p>
+  </div>
+</section>
+
+<!-- ===== tabbar ===== -->
+<nav class="tabbar">
+  <button class="on" data-t="home" onclick="go('home')">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>首頁</button>
+  <button data-t="calc" onclick="go('calc')">
+    <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>試算</button>
+  <button data-t="rule" onclick="go('rule')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>資格</button>
+  <button data-t="me" onclick="go('me')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>聯絡</button>
+</nav>
+
+<script>
+const R1=0.01775, R7=0.02275;
+let years=30;
+
+function go(t){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p-'+t).classList.add('on');
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  window.scrollTo(0,0);
+}
+function bump(id,d){
+  const el=document.getElementById(id);
+  el.value=Math.max(0,(+el.value||0)+d); calc();
+}
+function setY(y,btn){
+  years=y;
+  document.querySelectorAll('#segY button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on'); calc();
+}
+function fillCap(){
+  document.getElementById('loan').value=+document.querySelector('[name=fam]:checked').value; calc();
+}
+const nt=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+// 等額本息月付金
+function pay(P,r,n){ const i=r/12; return i===0?P/n:P*i/(1-Math.pow(1+i,-n)); }
+
+function calc(){
+  const area=+document.querySelector('[name=area]:checked').value;
+  const cap =+document.querySelector('[name=fam]:checked').value;
+  const age =+document.getElementById('age').value||0;
+  const inc =+document.getElementById('inc').value||0;
+  const price=+document.getElementById('price').value||0;
+  const loan =+document.getElementById('loan').value||0;
+  const grace=+document.getElementById('grace').value;
+
+  document.getElementById('capTxt').textContent='上限：'+cap.toLocaleString()+' 萬';
+  document.getElementById('graceTxt').textContent='已選擇 '+grace+' 年寬限期，期間僅繳利息';
+
+  const rules=[
+    {ok:age+years<=80 && age<50, t:'年齡＋貸款年限 ≤ 80', s:`目前 ${age} 歲＋${years} 年 ＝ ${age+years}`},
+    {ok:inc<=200, t:'本人年所得 ≤ 200 萬元', s:`目前所得 ${inc} 萬元`},
+    {ok:price<=area, t:`房屋總價 ≤ ${area.toLocaleString()} 萬元`, s:`目前總價 ${price.toLocaleString()} 萬元`},
+    {ok:loan<=cap && loan<=price, t:`貸款金額 ≤ ${cap.toLocaleString()} 萬元`, s:`目前貸款 ${loan.toLocaleString()} 萬元`}
+  ];
+  const allOk=rules.every(r=>r.ok);
+  const v=document.getElementById('verdict');
+  v.className='verdict '+(allOk?'ok':'no');
+  v.textContent=allOk?'符合申貸資格':'目前條件不符，請調整';
+  document.getElementById('checks').innerHTML=rules.map(r=>
+    `<div class="chk ${r.ok?'y':'n'}"><span class="dot">${r.ok?'✓':'✕'}</span>
+     <span><span class="t">${r.t}</span><div class="s">${r.s}</div></span></div>`).join('');
+
+  const P=loan*10000, n=years*12, g=grace*12;
+  const early = g>0 ? P*R1/12 : pay(P,R1,n);
+  document.getElementById('rPay').textContent=nt(early);
+  document.getElementById('rCap').textContent = g>0
+    ? `寬限期內每月應繳利息（補貼後 1.775%）`
+    : `前 3 年每月應繳（補貼後 1.775%）`;
+
+  const late=pay(P,R7,n-g);
+  const none=pay(P,R7,n);
+  document.getElementById('rLate').textContent=nt(late);
+  document.getElementById('rNone').textContent=nt(none);
+
+  // 6 年補貼期間省下利息（相對於原利率 2.275%）
+  const rates=[R1,R1,R1,0.019,0.02025,0.0215];
+  let save=0;
+  rates.forEach(r=>{ save += P*(R7-r); });
+  document.getElementById('rSave').textContent=
+    allOk ? `6 年累計省下利息約 ${Math.round(save).toLocaleString('en-US')} 元` : '';
+}
+calc();
+</script>
+</body>
+</html>
